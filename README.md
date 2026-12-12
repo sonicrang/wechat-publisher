@@ -1,26 +1,38 @@
 # WeChat Publisher
 
-基于 [doocs/md](https://github.com/doocs/md) 核心库的 Markdown 转微信公众号发布工具。
+将 Markdown 转换为适合微信公众号的内联 HTML，上传本地图片，并通过微信公众号 API 创建草稿。
 
-## 特性
+> `draft/add` 只会把文章创建到公众号草稿箱，不会向关注者群发。正式发布仍需在微信公众平台中预览、审核并手动发布。
 
-- ✅ 完整 Markdown 支持（标题、列表、代码块、表格、引用等）
-- ✅ 自动上传本地图片到微信素材库
-- ✅ 代码高亮（GitHub Dark 主题）
-- ✅ 玫瑰金主题样式
-- ✅ 配置化管理（AppID/AppSecret/Author）
-- ✅ 一键发布到微信公众号草稿箱
+## 功能
+
+- 支持标题、段落、引用、列表、代码块、表格和图片等常用 Markdown 语法
+- 自动上传 Markdown 中引用的本地图片，并替换为微信 CDN 地址
+- 默认使用文章中的第一张 Markdown 图片作为封面
+- 使用低饱和蓝灰主题 `#526D82`，正文和强调文字保持中性色
+- 提供深色代码块和语法高亮
+- 保留 Markdown 表格的原始表格结构，不自动转换成卡片或列表
+- 有序和无序列表正文与普通正文左侧对齐，标记使用页面已有边距
+- 通过微信公众号 API 创建草稿，并输出草稿 Media ID
+
+## 环境要求
+
+- Node.js 18 或更高版本
+- 已认证的微信公众号
+- 微信公众平台中已启用开发者配置
+- 当前出口 IP 已加入公众号 API IP 白名单
 
 ## 安装
 
 ```bash
-cd ~/workspace/wechat-publisher
+git clone https://github.com/sonicrang/wechat-publisher.git
+cd wechat-publisher
 npm install
 ```
 
 ## 配置
 
-复制配置文件模板并编辑：
+复制配置模板：
 
 ```bash
 cp config.example.yaml config.yaml
@@ -33,101 +45,119 @@ wechat:
   appId: "your-app-id"
   appSecret: "your-app-secret"
 
-author: "作者名"
+author: "Your Name"
 ```
 
-**配置说明：**
-
-| 配置项 | 必填 | 说明 |
-|--------|------|------|
-| `wechat.appId` | ✅ | 微信公众平台 AppID |
-| `wechat.appSecret` | ✅ | 微信公众平台 AppSecret |
-| `author` | ❌ | 默认作者名 |
-
-## 使用方法
-
-### 发布文章
+也可以通过环境变量提供公众号凭据：
 
 ```bash
-# 基本用法（使用配置中的默认作者）
-npm run publish article.md
-
-# 指定作者
-npm run publish article.md -a "作者名"
-
-# 指定标题
-npm run publish article.md -t "文章标题"
-
-# 同时指定标题和作者
-npm run publish article.md -t "文章标题" -a "作者名"
-
-# 查看帮助
-npm run publish -- --help
+export WECHAT_APPID="your-app-id"
+export WECHAT_APPSECRET="your-app-secret"
 ```
 
-### 参数说明
+`config.yaml` 已被 `.gitignore` 排除。不要将 AppSecret、access token 或其他凭据提交到仓库。
 
-| 参数 | 简写 | 说明 |
-|------|------|------|
-| `--title` | `-t` | 指定文章标题（覆盖 Markdown 中的标题）|
-| `--author` | `-a` | 指定作者（覆盖配置文件中的默认作者）|
-| `--digest` | `-d` | 指定文章摘要 |
-| `--help` | `-h` | 显示帮助 |
+## 使用
+
+```bash
+npm run publish -- /absolute/path/to/article.md
+```
+
+可选参数：
+
+```text
+-t, --title <标题>    覆盖 Markdown 中提取的标题
+-a, --author <作者>   覆盖 config.yaml 中的默认作者
+-d, --digest <摘要>   指定公众号摘要
+-h, --help            显示帮助
+```
+
+示例：
+
+```bash
+npm run publish -- ./article.md \
+  --title "文章标题" \
+  --author "作者名" \
+  --digest "文章摘要"
+```
+
+执行流程：
+
+1. 读取 Markdown 并提取标题。
+2. 扫描并上传本地 Markdown 图片。
+3. 将图片地址替换为微信 CDN 地址。
+4. 生成带完整内联样式的 HTML。
+5. 使用第一张 Markdown 图片作为封面；没有正文图片时尝试从永久素材库选取封面。
+6. 调用微信 `draft/add` 创建草稿并输出 Media ID。
+
+## Markdown 与媒体约束
+
+### 图片
+
+支持标准 Markdown 图片语法：
+
+```markdown
+![说明](./images/example.png)
+```
+
+相对路径按 Markdown 文件所在目录解析。当前图片扫描器不会上传原始 HTML `<img>` 标签中的本地文件。
+
+第一张识别到的 Markdown 图片会成为封面，同时保持其在正文中的原始位置；工具不会为了封面自动移动或复制正文图片。
+
+### 表格
+
+简单 Markdown 表格保持为 HTML `<table>`，使用蓝灰表头和轻量分隔线。工具不会在未告知的情况下把表格转换为卡片、列表或其他结构。
+
+微信公众号可能清理横向滚动相关 CSS。对于列数很多的宽表，建议在原始文章中明确使用已排版的表格图片，而不是依赖移动端横向滚动。
+
+### 列表
+
+有序和无序列表不增加额外左侧缩进。列表正文与普通段落对齐，数字或圆点位于页面已有的左侧边距中；换行内容仍与列表正文对齐。
+
+### 代码
+
+代码块使用统一的深色背景和 `highlight.js` 语法高亮，不添加 Mac 窗口圆点或装饰性阴影。行内代码使用中性文字和低饱和底纹。
+
+## 主题
+
+默认主题面向技术长文：
+
+- 主色：`#526D82`
+- 正文：中性深灰
+- 页面左右边距：`16px`
+- 主题色只用于标题结构线、链接下划线、引用边线、表头和少量辅助底纹
+- 避免大面积高饱和色、固定全局白色背景和装饰性阴影
+
+位图本身的白色背景不会被主题自动转换，深色模式下的白块需要在图片素材层处理。
+
+## 草稿验证
+
+命令成功只代表微信接受了 `draft/add` 请求。重要文章建议使用输出的 Media ID 调用微信 `draft/get` 回读，并检查：
+
+- 标题和正文是否正确
+- 封面是否存在
+- 正文图片数量是否符合预期
+- 图片 URL 是否已替换为微信 CDN 地址
+- 关键内联样式是否被微信保留
+
+如果要替换已有草稿，应按“创建新草稿 → 回读验证 → 删除旧草稿”的顺序操作，避免先删除仍可用的版本。
 
 ## 项目结构
 
-```
+```text
 wechat-publisher/
-├── config.yaml         # 配置文件（需手动创建）
-├── config.example.yaml # 配置模板
-├── publish-md.ts       # 发布脚本
-├── package.json        # 项目配置
-├── src/                # doocs/md 核心库
-│   └── doocs-md/
-│       ├── core/
-│       └── shared/
-└── README.md           # 本文件
+├── config.example.yaml  # 配置模板
+├── config.yaml          # 本地配置，不提交
+├── publish-md.ts        # 转换、图片上传和草稿创建入口
+├── package.json
+├── tsconfig.json
+└── src/doocs-md/        # 本地使用的 doocs/md 核心代码
 ```
 
-## 样式主题
+## 上游项目与接口
 
-默认使用 **玫瑰金** 主题：
-
-- **H1**: 居中 + 底部玫瑰金边框
-- **H2**: 居中 + 玫瑰金背景 + 白色文字
-- **H3**: 左边框 + 底部虚线
-- **引用块**: 斜体 + 玫瑰金左边框 + 浅灰背景
-- **代码块**: GitHub Dark 主题（深色背景 + 彩色语法高亮）
-- **表格表头**: 玫瑰金背景 + 白色文字
-- **强调文字**: 玫瑰金 (#B76E79)
-
-## 图片处理
-
-工具会自动：
-1. 扫描 Markdown 中的本地图片引用
-2. 上传到微信公众号永久素材库
-3. 替换为微信 CDN 链接
-
-> ⚠️ 注意：图片文件名不要包含空格或特殊字符
-
-## 依赖
-
-- `js-yaml`: YAML 配置文件解析
-- `marked`: Markdown 解析器
-- `reading-time`: 阅读时间计算
-- `vite-node`: TypeScript 脚本运行
-- `@md/core`: 本地 doocs/md 核心库（Markdown 转 HTML）
-
-## 更新 doocs/md 核心库
-
-```bash
-cd ~/workspace/doocs-md
-git pull
-pnpm install
-```
-
-## 参考
-
-- [doocs/md](https://github.com/doocs/md) - 微信 Markdown 编辑器
-- [marked](https://marked.js.org/) - Markdown 解析器
-- [微信公众平台 API](https://developers.weixin.qq.com/doc/offiaccount/Draft_Box/Add_draft.html) - 草稿箱接口文档
+- [doocs/md](https://github.com/doocs/md)
+- [marked](https://marked.js.org/)
+- [highlight.js](https://highlightjs.org/)
+- [微信公众号新增草稿 API](https://developers.weixin.qq.com/doc/offiaccount/Draft_Box/Add_draft.html)
+- [微信公众号获取草稿 API](https://developers.weixin.qq.com/doc/offiaccount/Draft_Box/Get_draft.html)
