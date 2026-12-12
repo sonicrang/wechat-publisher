@@ -51,8 +51,8 @@ const STYLES: Record<string, string> = {
   blockquote_p: `text-indent:0em;padding:3px 0;color:#4a4a4a;font-size:15.5px;line-height:1.8em;letter-spacing:0.03em;text-align:left;font-weight:normal;margin:0;`,
 
   // ---- 列表 ----
-  ul: `list-style-type:disc;list-style-position:outside;margin:8px 0;padding:0!important;color:#353535;`,
-  ol: `list-style-type:decimal;list-style-position:outside;margin:8px 0;padding:0!important;color:#353535;`,
+  ul: `list-style-type:disc;list-style-position:inside;margin:8px 0;padding:0!important;color:#353535;`,
+  ol: `list-style-type:decimal;list-style-position:inside;margin:8px 0;padding:0!important;color:#353535;`,
   li: `margin:7px 0;padding:0;`,
   li_section: `margin:0;color:#353535;font-size:16px;line-height:1.8em;letter-spacing:0.03em;text-align:left;font-weight:normal;`,
 
