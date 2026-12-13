@@ -414,11 +414,20 @@ function addInlineStyles(html: string): string {
     return `<section class="table-scroll" style="display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:0;padding:0;">${wideTable}</section>`;
   });
 
-  // 表头文字由微信编辑器包装后仍保持纯白；不改变表格的行列结构。
-  s = s.replace(
-    /(<th\b[^>]*>)([\s\S]*?)(<\/th>)/g,
-    (_match, open, inner, close) => `${open}<span style="color:#fff;-webkit-text-fill-color:#fff;opacity:1;text-shadow:none;font-weight:700;">${inner}</span>${close}`,
-  );
+  // 去除 Markdown 渲染器在表格单元格中生成的编辑辅助包装。
+  // 单元格直接保留文本与语义标签，避免微信编辑态给 leaf/span 显示逐段边框。
+  s = s.replace(/<table\b[\s\S]*?<\/table>/g, (table) => {
+    let cleaned = table.replace(/<section\b[^>]*>([\s\S]*?)<\/section>/g, "$1");
+    let previous = "";
+    while (cleaned !== previous) {
+      previous = cleaned;
+      cleaned = cleaned.replace(
+        /<span\b[^>]*\bleaf=(?:""|'')[^>]*>([\s\S]*?)<\/span>/g,
+        "$1",
+      );
+    }
+    return cleaned;
+  });
 
   // ---- 3. blockquote 内的 p 使用 blockquote_p 样式 ----
   s = s.replace(
