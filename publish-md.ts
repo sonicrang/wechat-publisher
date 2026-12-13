@@ -30,42 +30,49 @@ const WECHAT_APPSECRET =
   CONFIG.wechat?.appSecret || process.env.WECHAT_APPSECRET;
 const DEFAULT_AUTHOR = CONFIG.author || "Anonymous";
 
-// ============ 内联样式映射（低饱和蓝灰主题） ============
-const PRIMARY_COLOR = "#526D82";
+// ============ 内联样式映射（深绿 + 金灰编辑主题） ============
+const PRIMARY_COLOR = "#315B4D";
+const HEADING_COLOR = "#193F33";
+const SUBHEADING_COLOR = "#1F342D";
+const EMPHASIS_COLOR = "#204E40";
+const GOLD_ACCENT = "#C3AC7F";
+const TEXT_COLOR = "#323634";
 const FONT_FAMILY =
-  "'Microsoft YaHei','PingFang SC','Helvetica Neue',Helvetica,Arial,sans-serif";
+  "-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif";
 const CODE_FONT = "Consolas,Monaco,Menlo,monospace";
 
 const STYLES: Record<string, string> = {
   // ---- 标题：依靠字重、留白和结构线建立层级 ----
-  h1: `margin:34px 0 18px;font-size:21px;font-weight:700;color:#222;line-height:1.5em;text-align:left;`,
-  h2: `margin:36px 0 18px;display:block;line-height:1.55em;text-align:left;position:relative;padding:0;border:none;`,
-  h2_content: `display:block;font-size:19px;color:#222;line-height:1.55em;letter-spacing:0em;font-weight:700;padding:0 0 0 10px;border-left:4px solid ${PRIMARY_COLOR};`,
-  h3: `margin:28px 0 12px;padding:0 0 7px;display:block;border-bottom:1px solid rgba(82,109,130,0.22);`,
-  h3_content: `display:block;font-size:16.5px;color:#222;line-height:1.55em;letter-spacing:0em;font-weight:700;`,
-  h4: `margin:24px 0 10px;font-size:15.5px;font-weight:700;color:#333;line-height:1.55em;`,
+  h1: `margin:40px 0 24px;font-size:23px;font-weight:700;color:${HEADING_COLOR};line-height:1.5em;letter-spacing:1px;text-align:left;`,
+  h2: `margin:0 0 24px;display:block;line-height:1.5em;text-align:left;position:relative;padding:0;border:none;`,
+  h2_rule: `display:block;width:40px;height:0;margin:40px 0 26px;padding:0;border:none;border-top:1px solid ${GOLD_ACCENT};`,
+  h2_content: `display:block;font-size:22px;color:${HEADING_COLOR};line-height:1.5em;letter-spacing:1px;font-weight:700;padding:0;border:none;`,
+  h3: `margin:28px 0 17px;padding:0;display:block;border:none;`,
+  h3_content: `display:block;font-size:19px;color:${SUBHEADING_COLOR};line-height:1.55em;letter-spacing:0.5px;font-weight:700;`,
+  h4: `margin:24px 0 12px;font-size:16.5px;font-weight:700;color:${TEXT_COLOR};line-height:1.6em;`,
 
   // ---- 正文 ----
-  p: `color:#353535;font-size:16px;line-height:1.85em;letter-spacing:0.03em;text-align:left;text-indent:0em;margin:0;padding:9px 0;`,
-  blockquote: `margin:20px 0;padding:13px 16px;border:none;border-left:3px solid ${PRIMARY_COLOR};border-radius:4px;background:rgba(82,109,130,0.07);display:block;overflow:auto;`,
-  blockquote_p: `text-indent:0em;padding:3px 0;color:#4a4a4a;font-size:15.5px;line-height:1.8em;letter-spacing:0.03em;text-align:left;font-weight:normal;margin:0;`,
+  p: `color:${TEXT_COLOR};font-size:16px;line-height:1.95em;letter-spacing:0.55px;text-align:left;text-indent:0em;margin:0 0 18px;padding:0;`,
+  blockquote: `margin:22px 0;padding:2px 0 2px 14px;border:none;border-left:2px solid ${GOLD_ACCENT};border-radius:0;background:transparent;display:block;overflow:visible;`,
+  blockquote_p: `text-indent:0em;padding:0;color:#4a4a4a;font-size:15.5px;line-height:1.9em;letter-spacing:0.4px;text-align:left;font-weight:normal;margin:0;`,
 
   // ---- 列表 ----
-  ul: `list-style-type:disc;list-style-position:inside;margin:8px 0;padding:0!important;color:#353535;`,
-  ol: `list-style-type:decimal;list-style-position:inside;margin:8px 0;padding:0!important;color:#353535;`,
-  li: `margin:7px 0;padding:0;`,
-  li_section: `margin:0;color:#353535;font-size:16px;line-height:1.8em;letter-spacing:0.03em;text-align:left;font-weight:normal;`,
+  ul: `list-style-type:disc;list-style-position:inside;margin:0 0 18px;padding:0!important;color:${TEXT_COLOR};`,
+  ol: `list-style-type:decimal;list-style-position:inside;margin:0 0 18px;padding:0!important;color:${TEXT_COLOR};`,
+  li: `margin:5px 0;padding:0;`,
+  li_section: `display:inline;margin:0;color:${TEXT_COLOR};font-size:16px;line-height:1.9em;letter-spacing:0.55px;text-align:left;font-weight:normal;`,
 
   // ---- 行内元素 ----
-  code: `color:#353535;font-size:14px;line-height:1.7em;letter-spacing:0em;background:rgba(82,109,130,0.09);border:1px solid rgba(82,109,130,0.14);margin:0 2px;padding:1px 4px;border-radius:3px;overflow-wrap:break-word;font-family:${CODE_FONT};word-break:break-all;`,
-  table_code: `color:#353535;font-size:inherit;line-height:inherit;letter-spacing:inherit;background:transparent;border:none;margin:0;padding:0;border-radius:0;overflow-wrap:anywhere;font-family:inherit;word-break:break-all;`,
+  code: `color:${TEXT_COLOR};font-size:14px;line-height:1.7em;letter-spacing:0em;background:rgba(49,91,77,0.08);border:1px solid rgba(49,91,77,0.14);margin:0 2px;padding:1px 4px;border-radius:3px;overflow-wrap:break-word;font-family:${CODE_FONT};word-break:break-all;`,
+  table_code: `color:${TEXT_COLOR};font-size:inherit;line-height:inherit;letter-spacing:inherit;background:transparent;border:none;margin:0;padding:0;border-radius:0;overflow-wrap:anywhere;font-family:inherit;word-break:break-all;`,
   strong: `color:inherit;font-weight:700;`,
-  a: `color:inherit;font-weight:600;border-bottom:1px solid ${PRIMARY_COLOR};text-decoration:none;overflow-wrap:break-word;`,
+  standalone_strong: `color:${EMPHASIS_COLOR};font-weight:700;`,
+  a: `color:inherit;font-weight:600;border-bottom:1px solid rgba(32,78,64,0.45);text-decoration:none;overflow-wrap:break-word;`,
   em: `font-style:italic;color:inherit;`,
 
   // ---- 代码块：稳定的深色容器，不使用阴影和装饰性窗口栏 ----
-  pre: `margin:18px 0;padding:0;border:1px solid rgba(82,109,130,0.28);border-radius:6px;box-shadow:none;overflow:hidden;background:#20252b;text-align:left;`,
-  "code.hljs": `display:block;overflow-x:auto;padding:15px 16px;color:#c9d1d9;background:#20252b;border-radius:6px;font-family:${CODE_FONT};font-size:13px;line-height:1.72em;white-space:pre;text-align:left;`,
+  pre: `margin:22px 0;padding:0;border:1px solid rgba(49,91,77,0.26);border-radius:4px;box-shadow:none;overflow:hidden;background:#20252b;text-align:left;`,
+  "code.hljs": `display:block;overflow-x:visible;padding:15px 16px;color:#c9d1d9;background:#20252b;border-radius:4px;font-family:${CODE_FONT};font-size:13px;line-height:1.72em;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;text-align:left;`,
   "hljs-attr": `color:#f0b47a;line-height:1.72em;`,
   "hljs-string": `color:#a5d6a7;line-height:1.72em;`,
   "hljs-literal": `color:#79c0ff;line-height:1.72em;`,
@@ -75,25 +82,25 @@ const STYLES: Record<string, string> = {
   "hljs-built_in": `color:#e6c07b;line-height:1.72em;`,
 
   // ---- 图片 ----
-  img: `display:block;margin:12px auto;max-width:100%;height:auto;border-radius:6px;object-fit:contain;box-sizing:border-box;`,
-  figure: `margin:12px 0;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;`,
-  figcaption: `color:#888;font-size:12px;line-height:1.55em;letter-spacing:0em;text-align:center;font-weight:normal;margin:7px 0 0;padding:0;`,
+  img: `display:block;margin:0 auto;width:100%;max-width:100%;height:auto;border-radius:0;object-fit:contain;box-sizing:border-box;`,
+  figure: `margin:0 0 18px;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;`,
+  figcaption: `color:#777a78;font-size:12.5px;line-height:1.6em;letter-spacing:0em;text-align:center;font-weight:normal;margin:7px 0 0;padding:0;`,
 
   // ---- 表格：保留原始表格结构，不自动转卡片或列表 ----
-  table: `color:#353535;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:0;border:1px solid rgba(82,109,130,0.22);border-radius:6px;font-size:13px;line-height:1.55em;`,
+  table: `color:${TEXT_COLOR};width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:0;border:1px solid rgba(49,91,77,0.20);border-radius:4px;font-size:13px;line-height:1.55em;`,
   th: `border:none;padding:9px 8px;background:${PRIMARY_COLOR};color:#fff;-webkit-text-fill-color:#fff;opacity:1;text-shadow:none;font-weight:700;text-align:left;vertical-align:top;word-break:normal;white-space:normal;`,
-  td: `border:none;border-bottom:1px solid rgba(82,109,130,0.12);padding:9px 8px;color:#353535;text-align:left;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;`,
+  td: `border:none;border-bottom:1px solid rgba(49,91,77,0.10);padding:9px 8px;color:${TEXT_COLOR};text-align:left;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;`,
 
   // ---- 分隔 / 脚注 ----
-  hr: `border:none;border-top:1px solid rgba(82,109,130,0.22);margin:30px 0;`,
-  footnotes_sep: `margin:30px 0 15px;padding:0;border:none;border-bottom:1px solid rgba(82,109,130,0.28);`,
-  footnotes_title: `display:block;color:#222;font-size:18px;line-height:1.55em;text-align:left;font-weight:700;`,
-  footnotes: `margin:0.5em 0;font-size:80%;color:#353535;`,
+  hr: `border:none;border-top:1px solid rgba(195,172,127,0.55);margin:30px 0;`,
+  footnotes_sep: `margin:30px 0 15px;padding:0;border:none;border-bottom:1px solid rgba(195,172,127,0.55);`,
+  footnotes_title: `display:block;color:${SUBHEADING_COLOR};font-size:18px;line-height:1.55em;text-align:left;font-weight:700;`,
+  footnotes: `margin:0.5em 0;font-size:13px;line-height:1.7em;color:${TEXT_COLOR};`,
   footnote_word: `color:inherit;font-weight:700;`,
   footnote_ref: `line-height:0;color:inherit;font-weight:700;`,
 
   // ---- 容器 ----
-  section: `font-family:${FONT_FAMILY};font-size:16px;line-height:1.85em;text-align:left;color:#353535;`,
+  section: `font-family:${FONT_FAMILY};font-size:16px;line-height:1.95em;text-align:left;color:${TEXT_COLOR};`,
 };
 
 // ============ 微信 API 工具 ============
@@ -245,14 +252,21 @@ function addInlineStyles(html: string): string {
 
   // ---- 1. 结构性变换（在添加内联样式之前完成） ----
 
-  // h2: 用 span.content 包裹文本，添加左竖线视觉
-  // mdnice 结构：<h2><span class="prefix" style="display:none;"></span><span class="content" style="...">text</span><span class="suffix" style="display:none;"></span></h2>
+  // h2: 用独立金灰短线和 span.content 建立编辑式章节层级。
   s = s.replace(
     /<h2([^>]*)>([\s\S]*?)<\/h2>/g,
     (_m, attrs: string, inner: string) => {
-      // 如果已经有 span.content（doocs 渲染器生成的），跳过
-      if (inner.includes('class="content"')) return `<h2${attrs}>${inner}</h2>`;
-      return `<h2${attrs}><span class="prefix" style="display:none;"></span><span class="content" style="${STYLES.h2_content}">${inner.trim()}</span><span class="suffix" style="display:none;"></span></h2>`;
+      const rule = `<span class="section-rule" style="${STYLES.h2_rule}"></span>`;
+      if (inner.includes('class="content"')) {
+        const styledInner = inner.replace(
+          /<span([^>]*class="content"[^>]*)>/,
+          (open) => open.includes('style="')
+            ? open.replace(/style="[^"]*"/, `style="${STYLES.h2_content}"`)
+            : open.replace(/>$/, ` style="${STYLES.h2_content}">`),
+        );
+        return `<h2${attrs}>${rule}${styledInner}</h2>`;
+      }
+      return `<h2${attrs}>${rule}<span class="prefix" style="display:none;"></span><span class="content" style="${STYLES.h2_content}">${inner.trim()}</span><span class="suffix" style="display:none;"></span></h2>`;
     },
   );
 
@@ -260,7 +274,15 @@ function addInlineStyles(html: string): string {
   s = s.replace(
     /<h3([^>]*)>([\s\S]*?)<\/h3>/g,
     (_m, attrs: string, inner: string) => {
-      if (inner.includes('class="content"')) return `<h3${attrs}>${inner}</h3>`;
+      if (inner.includes('class="content"')) {
+        const styledInner = inner.replace(
+          /<span([^>]*class="content"[^>]*)>/,
+          (open) => open.includes('style="')
+            ? open.replace(/style="[^"]*"/, `style="${STYLES.h3_content}"`)
+            : open.replace(/>$/, ` style="${STYLES.h3_content}">`),
+        );
+        return `<h3${attrs}>${styledInner}</h3>`;
+      }
       return `<h3${attrs}><span class="prefix" style="display:none;"></span><span class="content" style="${STYLES.h3_content}">${inner.trim()}</span><span class="suffix" style="display:none;"></span></h3>`;
     },
   );
@@ -365,6 +387,12 @@ function addInlineStyles(html: string): string {
       return match.replace(/>$/, ` style="${style}">`);
     });
   }
+
+  // 只给“整段都是粗体”的结论句使用主题深绿；行内术语继续保持中性。
+  s = s.replace(
+    /(<p\b[^>]*>\s*)<strong([^>]*)style="[^"]*"([^>]*)>([\s\S]*?)<\/strong>(\s*<\/p>)/g,
+    `$1<strong$2style="${STYLES.standalone_strong}"$3>$4</strong>$5`,
+  );
 
   // 表格中的行内 code 只保留语义，不使用正文代码标签的红字、底色和圆角。
   s = s.replace(/<table\b[\s\S]*?<\/table>/g, (table) =>
@@ -504,7 +532,7 @@ function convertToHTML(markdown: string): string {
       const processed = content
         .replace(/<th>/g, `<th style="${STYLES.th}">`)
         .replace(/<td>/g, `<td style="${STYLES.td}">`);
-      return `<section style="display:block;width:100%;max-width:100%;box-sizing:border-box;overflow:visible;margin:16px 0;"><table style="${STYLES.table}">${processed}</table></section>`;
+      return `<section style="display:block;width:100%;max-width:100%;box-sizing:border-box;overflow:visible;margin:22px 0;"><table style="${STYLES.table}">${processed}</table></section>`;
     },
   );
 
@@ -539,7 +567,7 @@ function convertToHTML(markdown: string): string {
       const sectionStyle = `margin:0;padding:0;`;
       const itemStyle = `display:flex;font-size:14px;line-height:1.8em;letter-spacing:0em;`;
       const numStyle = `line-height:1.8em;letter-spacing:0em;color:rgba(0,0,0,0.6);display:inline;flex:0 0 2.2em;width:2.2em;font-size:80%;font-family:${FONT_FAMILY};padding-top:2px;`;
-      const pStyle = `text-align:left;text-indent:0em;color:#353535;font-weight:normal;display:inline;padding:0;margin:0;word-break:break-all;flex-basis:0%;flex-grow:1;`;
+      const pStyle = `text-align:left;text-indent:0em;color:${TEXT_COLOR};font-weight:normal;display:inline;padding:0;margin:0;word-break:break-all;flex-basis:0%;flex-grow:1;`;
 
       const items = fnItems
         .map(
@@ -566,7 +594,7 @@ function convertToHTML(markdown: string): string {
   return `<!DOCTYPE html>
 <html>
 <body style="margin:0;padding:0;">
-  <section data-tool="mdnice编辑器" style="${STYLES.section};padding:0 16px;max-width:100%;box-sizing:border-box;">${styledHTML}</section>
+  <section data-tool="mdnice编辑器" style="${STYLES.section};padding:0 20px;max-width:100%;box-sizing:border-box;">${styledHTML}</section>
 </body>
 </html>`;
 }
