@@ -71,8 +71,8 @@ const STYLES: Record<string, string> = {
   em: `font-style:italic;color:inherit;`,
 
   // ---- 代码块：稳定的深色容器，不使用阴影和装饰性窗口栏 ----
-  pre: `margin:22px 0;padding:0;border:1px solid rgba(49,91,77,0.26);border-radius:4px;box-shadow:none;overflow:hidden;background:#20252b;text-align:left;`,
-  "code.hljs": `display:block;overflow-x:visible;padding:15px 16px;color:#c9d1d9;background:#20252b;border-radius:4px;font-family:${CODE_FONT};font-size:13px;line-height:1.72em;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;text-align:left;`,
+  pre: `margin:22px 0;padding:0;border:1px solid rgba(49,91,77,0.26);border-radius:4px;box-shadow:none;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;background:#20252b;text-align:left;`,
+  "code.hljs": `display:block;width:max-content;min-width:100%;box-sizing:border-box;overflow:visible;padding:15px 16px;color:#c9d1d9;background:#20252b;border-radius:4px;font-family:${CODE_FONT};font-size:13px;line-height:1.72em;white-space:pre;overflow-wrap:normal;word-break:normal;text-align:left;`,
   "hljs-attr": `color:#f0b47a;line-height:1.72em;`,
   "hljs-string": `color:#a5d6a7;line-height:1.72em;`,
   "hljs-literal": `color:#79c0ff;line-height:1.72em;`,
@@ -87,7 +87,7 @@ const STYLES: Record<string, string> = {
   figcaption: `color:#777a78;font-size:12.5px;line-height:1.6em;letter-spacing:0em;text-align:center;font-weight:normal;margin:7px 0 0;padding:0;`,
 
   // ---- 表格：保留原始表格结构，不自动转卡片或列表 ----
-  table: `color:${TEXT_COLOR};width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:0;border:1px solid rgba(49,91,77,0.20);border-radius:4px;font-size:13px;line-height:1.55em;`,
+  table: `color:${TEXT_COLOR};width:100%;table-layout:auto;border-collapse:separate;border-spacing:0;margin:0;border:1px solid rgba(49,91,77,0.20);border-radius:4px;font-size:13px;line-height:1.55em;`,
   th: `border:none;padding:9px 8px;background:${PRIMARY_COLOR};color:#fff;-webkit-text-fill-color:#fff;opacity:1;text-shadow:none;font-weight:700;text-align:left;vertical-align:top;word-break:normal;white-space:normal;`,
   td: `border:none;border-bottom:1px solid rgba(49,91,77,0.10);padding:9px 8px;color:${TEXT_COLOR};text-align:left;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;`,
 
@@ -401,6 +401,18 @@ function addInlineStyles(html: string): string {
       `<code$1style="${STYLES.table_code}"$2>`,
     ),
   );
+
+  // 四列及以上的宽表保留原生 table，并添加可横向滑动的容器。
+  s = s.replace(/<table\b[\s\S]*?<\/table>/g, (table) => {
+    const columnCount = (table.match(/<th\b/g) || []).length;
+    if (columnCount < 4) return table;
+    const minWidth = Math.max(560, columnCount * 120);
+    const wideTable = table.replace(
+      /<table([^>]*)style="([^"]*)"([^>]*)>/,
+      `<table$1style="$2width:${minWidth}px;min-width:${minWidth}px;max-width:none;table-layout:auto;"$3>`,
+    );
+    return `<section class="table-scroll" style="display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:0;padding:0;">${wideTable}</section>`;
+  });
 
   // 表头文字由微信编辑器包装后仍保持纯白；不改变表格的行列结构。
   s = s.replace(
