@@ -594,7 +594,7 @@ function convertToHTML(markdown: string): string {
   return `<!DOCTYPE html>
 <html>
 <body style="margin:0;padding:0;">
-  <section data-tool="mdnice编辑器" style="${STYLES.section};padding:0 20px;max-width:100%;box-sizing:border-box;">${styledHTML}</section>
+  <section data-tool="mdnice编辑器" style="${STYLES.section};padding:0;max-width:100%;box-sizing:border-box;">${styledHTML}</section>
 </body>
 </html>`;
 }
