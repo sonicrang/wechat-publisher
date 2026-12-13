@@ -63,7 +63,7 @@ const STYLES: Record<string, string> = {
   li_section: `display:inline;margin:0;color:${TEXT_COLOR};font-size:16px;line-height:1.9em;letter-spacing:0.55px;text-align:left;font-weight:normal;`,
 
   // ---- 行内元素 ----
-  code: `color:${TEXT_COLOR};font-size:14px;line-height:1.7em;letter-spacing:0em;background:rgba(49,91,77,0.08);border:1px solid rgba(49,91,77,0.14);margin:0 2px;padding:1px 4px;border-radius:3px;overflow-wrap:break-word;font-family:${CODE_FONT};word-break:break-all;`,
+  code: `color:${PRIMARY_COLOR};font-size:14px;line-height:1.7em;letter-spacing:0em;background:transparent;border:none;margin:0;padding:0 1px;border-radius:0;overflow-wrap:anywhere;font-family:${CODE_FONT};word-break:break-word;`,
   table_code: `color:${TEXT_COLOR};font-size:inherit;line-height:inherit;letter-spacing:inherit;background:transparent;border:none;margin:0;padding:0;border-radius:0;overflow-wrap:anywhere;font-family:inherit;word-break:break-all;`,
   strong: `color:inherit;font-weight:700;`,
   standalone_strong: `color:${EMPHASIS_COLOR};font-weight:700;`,
